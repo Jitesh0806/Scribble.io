@@ -1,0 +1,65 @@
+.backdrop {
+  position: fixed; inset: 0; background: rgba(0,0,0,.75);
+  backdrop-filter: blur(6px); z-index: 200;
+  display: flex; align-items: center; justify-content: center;
+  animation: fadeIn .3s ease; padding: 16px;
+}
+.modal {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 36px 40px;
+  width: min(820px, 100%); max-height: 90vh; overflow-y: auto;
+  box-shadow: var(--shadow), var(--shadow-glow); position: relative;
+}
+.close {
+  position: absolute; top: 14px; right: 14px;
+  background: var(--surface2); border: none; color: var(--text);
+  width: 30px; height: 30px; border-radius: 50%; cursor: pointer;
+  font-size: .9rem; display: flex; align-items: center; justify-content: center;
+  transition: background .15s;
+}
+.close:hover { background: var(--accent); }
+
+.title    { font-size: 1.5rem; font-weight: 900; margin-bottom: 6px; }
+.subtitle { color: var(--text-muted); font-size: .9rem; margin-bottom: 28px; }
+
+.section  { margin-bottom: 28px; }
+.sectionTitle {
+  font-size: .76rem; font-weight: 900; letter-spacing: 2px;
+  text-transform: uppercase; margin-bottom: 14px;
+  padding-bottom: 8px; border-bottom: 1px solid var(--border);
+}
+.creational   { color: #86efac; }
+.structural   { color: #67e8f9; }
+.behavioral   { color: #d8b4fe; }
+.architecture { color: #fde047; }
+.refactor     { color: var(--accent3); }
+
+.card {
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 13px 16px; margin-bottom: 10px;
+}
+.cardHeader {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 12px; margin-bottom: 7px; flex-wrap: wrap;
+}
+.cardName     { font-weight: 800; font-size: .95rem; }
+.cardLocation {
+  font-size: .74rem; color: var(--accent3); font-family: monospace;
+  background: rgba(124,58,237,.15); padding: 2px 8px;
+  border-radius: 4px; flex-shrink: 0; max-width: 55%;
+  word-break: break-word; text-align: right;
+}
+.cardJustification { font-size: .83rem; color: var(--text-muted); line-height: 1.65; }
+
+.table {
+  width: 100%; border-collapse: collapse; font-size: .84rem;
+}
+.table th {
+  background: var(--surface); padding: 9px 12px; text-align: left;
+  font-weight: 700; border-bottom: 2px solid var(--border); color: var(--text-muted);
+  font-size: .78rem; text-transform: uppercase; letter-spacing: 1px;
+}
+.table td {
+  padding: 8px 12px; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.5;
+}
+.table tr:hover td { background: rgba(124,58,237,.05); }

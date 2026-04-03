@@ -1,0 +1,113 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  gap: 0;
+  position: relative;
+  z-index: 1;
+  padding: 24px;
+  animation: fadeIn .5s ease;
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  background: linear-gradient(135deg, var(--accent2), var(--cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: pulse-glow 3s ease-in-out infinite;
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  font-size: .8rem;
+  color: var(--text-muted);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 40px;
+}
+
+.card {
+  padding: 36px 44px;
+  width: min(460px, 100%);
+  box-shadow: var(--shadow), var(--shadow-glow);
+}
+
+.formGroup {
+  margin-bottom: 20px;
+}
+
+.label {
+  display: block;
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.colorRow {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.swatch {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  cursor: pointer;
+  transition: transform .15s, border-color .15s, box-shadow .15s;
+  outline: none;
+}
+.swatch:hover { transform: scale(1.18); }
+.swatch.selected {
+  border-color: white;
+  transform: scale(1.2);
+  box-shadow: 0 0 14px currentColor;
+}
+
+.note {
+  text-align: center;
+  margin-top: 14px;
+  font-size: .8rem;
+  color: var(--text-muted);
+}
+
+.patternStrip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 32px;
+  max-width: 600px;
+}
+
+.labelHint { font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--text-muted); font-size: .75rem; }
+
+.statusMsg {
+  padding: 10px 14px; border-radius: var(--radius);
+  background: rgba(124,58,237,.15); border: 1px solid var(--border);
+  font-size: .85rem; color: var(--accent3); text-align: center;
+  margin-bottom: 4px; animation: fadeIn .3s ease;
+}
+
+.hints {
+  margin-top: 18px; display: flex; flex-direction: column; gap: 8px;
+  border-top: 1px solid var(--border); padding-top: 16px;
+}
+.hintRow {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: .82rem; color: var(--text-muted); line-height: 1.5;
+}
+.hintIcon { font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
+.hintRow code {
+  background: rgba(124,58,237,.2); padding: 1px 6px; border-radius: 4px;
+  font-family: monospace; color: var(--accent3); font-size: .82rem;
+}

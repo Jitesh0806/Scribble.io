@@ -1,0 +1,54 @@
+.container { display: flex; flex-direction: column; height: 100vh; position: relative; z-index:1; }
+
+.header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 20px; background: var(--surface); border-bottom: 1px solid var(--border);
+  gap: 16px; flex-shrink: 0;
+}
+.roundLabel  { font-size: .82rem; color: var(--text-muted); font-weight: 700; white-space: nowrap; }
+.wordDisplay { flex: 1; text-align: center; font-size: 1.4rem; font-weight: 900; letter-spacing: 6px; }
+.headerRight { display: flex; align-items: center; gap: 8px; }
+
+.body { flex: 1; display: grid; grid-template-columns: 210px 1fr 210px; min-height: 0; }
+
+.canvasArea { display: flex; flex-direction: column; background: var(--bg); position: relative; }
+
+.canvas { flex: 1; margin: 12px 12px 0; border-radius: var(--radius);
+  box-shadow: var(--shadow); display: block; cursor: crosshair; background: white; }
+.canvasDisabled { cursor: default; }
+
+.overlay {
+  position: absolute; inset: 0; background: rgba(15,15,26,.92);
+  backdrop-filter: blur(10px); display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 20px;
+  z-index: 20; animation: fadeIn .3s ease;
+}
+.overlay h2 { font-size: 1.4rem; font-weight: 900; }
+
+.wordChoices { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+.wordChoiceBtn {
+  padding: 16px 28px; background: var(--card); border: 2px solid var(--border);
+  border-radius: var(--radius-lg); font-family: var(--font-body); font-size: 1.1rem;
+  font-weight: 800; color: var(--text); cursor: pointer; letter-spacing: 2px;
+  transition: all .2s;
+}
+.wordChoiceBtn:hover {
+  background: var(--accent); border-color: var(--accent2);
+  transform: translateY(-4px); box-shadow: 0 8px 24px rgba(124,58,237,.5);
+}
+
+.roundEndWord { font-size: 2.2rem; font-weight: 900; color: var(--yellow); letter-spacing: 4px; }
+.roundScores  { display: flex; flex-direction: column; gap: 8px; width: min(280px, 90%); }
+.scoreRow { display: flex; justify-content: space-between; align-items: center;
+  background: var(--card); padding: 9px 14px; border-radius: var(--radius);
+  border: 1px solid var(--border); }
+
+.patternTab {
+  position: fixed; right: 0; top: 50%; transform: translateY(-50%);
+  background: var(--accent); color: white; writing-mode: vertical-rl;
+  text-orientation: mixed; padding: 16px 8px; font-size: .72rem; font-weight: 900;
+  letter-spacing: 2px; cursor: pointer; border-radius: 8px 0 0 8px;
+  transform: translateY(-50%) rotate(180deg); user-select: none; z-index: 50;
+  transition: background .2s;
+}
+.patternTab:hover { background: var(--accent2); }

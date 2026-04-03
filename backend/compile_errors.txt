@@ -1,0 +1,56 @@
+C:\Users\jites\Downloads\newscribble\scribble-patterns\backend\src\main\java\com\scribble\patterns\structural\ChatDecorator.java:4: error: cannot find symbol
+class BaseChatService implements ChatService {
+                                 ^
+  symbol: class ChatService
+C:\Users\jites\Downloads\newscribble\scribble-patterns\backend\src\main\java\com\scribble\patterns\structural\ChatDecorator.java:7: error: cannot find symbol
+abstract class ChatDecorator implements ChatService {
+                                        ^
+  symbol: class ChatService
+C:\Users\jites\Downloads\newscribble\scribble-patterns\backend\src\main\java\com\scribble\patterns\structural\ChatDecorator.java:8: error: cannot find symbol
+    protected final ChatService wrapped;
+                    ^
+  symbol:   class ChatService
+  location: class ChatDecorator
+C:\Users\jites\Downloads\newscribble\scribble-patterns\backend\src\main\java\com\scribble\patterns\structural\ChatDecorator.java:9: error: cannot find symbol
+    protected ChatDecorator(ChatService wrapped) { this.wrapped = wrapped; }
+                            ^
+  symbol:   class ChatService
+  location: class ChatDecorator
+C:\Users\jites\Downloads\newscribble\scribble-patterns\backend\src\main\java\com\scribble\patterns\structural\ChatDecorator.java:13: error: cannot find symbol
+    public ProfanityFilterDecorator(ChatService w) { super(w); }
+                                    ^
+  symbol:   class ChatService
+  location: class ProfanityFilterDecorator
+C:\Users\jites\Downloads\newscribble\scribble-patterns\backend\src\main\java\com\scribble\patterns\structural\ChatDecorator.java:21: error: cannot find symbol
+    public CapsLockDecorator(ChatService w) { super(w); }
+                             ^
+  symbol:   class ChatService
+  location: class CapsLockDecorator
+C:\Users\jites\Downloads\newscribble\scribble-patterns\backend\src\main\java\com\scribble\patterns\structural\ChatDecorator.java:30: error: cannot find symbol
+    public LinkBlockDecorator(ChatService w) { super(w); }
+                              ^
+  symbol:   class ChatService
+  location: class LinkBlockDecorator
+C:\Users\jites\Downloads\newscribble\scribble-patterns\backend\src\main\java\com\scribble\patterns\structural\ChatServiceFactory.java:3: error: cannot find symbol
+    public static ChatService createFiltered() {
+                  ^
+  symbol:   class ChatService
+  location: class ChatServiceFactory
+C:\Users\jites\Downloads\newscribble\scribble-patterns\backend\src\main\java\com\scribble\patterns\structural\GameFacade.java:12: error: cannot find symbol
+    private final ChatService      chatService = ChatServiceFactory.createFiltered();
+                  ^
+  symbol:   class ChatService
+  location: class GameFacade
+C:\Users\jites\Downloads\newscribble\scribble-patterns\backend\src\main\java\com\scribble\patterns\structural\ChatDecorator.java:5: error: method does not override or implement a method from a supertype
+    @Override public String process(String senderId, String senderName, String message) { return message; }
+    ^
+C:\Users\jites\Downloads\newscribble\scribble-patterns\backend\src\main\java\com\scribble\patterns\structural\ChatDecorator.java:14: error: method does not override or implement a method from a supertype
+    @Override public String process(String sid, String name, String msg) {
+    ^
+C:\Users\jites\Downloads\newscribble\scribble-patterns\backend\src\main\java\com\scribble\patterns\structural\ChatDecorator.java:22: error: method does not override or implement a method from a supertype
+    @Override public String process(String sid, String name, String msg) {
+    ^
+C:\Users\jites\Downloads\newscribble\scribble-patterns\backend\src\main\java\com\scribble\patterns\structural\ChatDecorator.java:31: error: method does not override or implement a method from a supertype
+    @Override public String process(String sid, String name, String msg) {
+    ^
+13 errors

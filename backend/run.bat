@@ -1,0 +1,3 @@
+@echo off
+echo Starting Scribble.io Patterns Server...
+java -cp out com.scribble.server.ScribbleServer
