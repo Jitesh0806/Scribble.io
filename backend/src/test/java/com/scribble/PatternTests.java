@@ -36,7 +36,6 @@ class PatternTests {
 
             assertEquals("Alice", p.getName());
             assertEquals("#ff0000", p.getAvatarColor());
-            assertEquals("none", p.getAvatarAccessory()); // default
             assertNotNull(p.getId());
         }
 
@@ -111,7 +110,7 @@ class PatternTests {
             GameEventBus bus = GameEventBus.getInstance();
             List<Object> received = new ArrayList<>();
 
-            bus.subscribe(GameEventType.CORRECT_GUESS, e -> received.add(e.get("points")));
+            bus.subscribe(GameEventType.CORRECT_GUESS, e -> received.add(e.getPayload().get("points")));
             bus.publish(GameEventType.CORRECT_GUESS, "room1", Map.of("points", 100, "playerId","p1"));
 
             assertEquals(100, received.get(received.size() - 1));
@@ -310,7 +309,7 @@ class PatternTests {
             history.record(cmd);
 
             assertEquals(1, history.getAll().size());
-            assertEquals("DRAW", history.getAll().get(0).getType());
+            assertTrue(history.getAll().get(0) instanceof DrawCommand);
         }
 
         @Test

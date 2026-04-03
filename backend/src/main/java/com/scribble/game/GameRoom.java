@@ -103,6 +103,8 @@ public class GameRoom {
             scores.merge(guesser.getId(), pts, Integer::sum); guesser.addScore(pts);
             eventBus.publish(GameEventType.CORRECT_GUESS, roomCode,
                 Map.of("playerId", guesser.getId(), "playerName", guesser.getName(), "points", pts));
+            eventBus.publish(GameEventType.CHAT_MESSAGE, roomCode,
+                Map.of("sender", "System", "message", guesser.getName() + " guessed the word!"));
             if (hasGuessed.size() >= players.size()-1) endRound();
         } else {
             eventBus.publish(GameEventType.CHAT_MESSAGE, roomCode,
@@ -173,4 +175,5 @@ public class GameRoom {
     public GameState getState()      { return stateMachine.getCurrent(); }
     public boolean   isHost(Player p){ return p == host; }
     public List<Player> getPlayers() { return players; }
+    public CommandHistory getCommandHistory() { return commandHistory; }
 }

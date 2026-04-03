@@ -20,7 +20,6 @@ export default function ChatPanel() {
 
     if (wsService.isConnected()) {
       wsService.send('GUESS', { guess: text })
-      addMessage({ type: 'chat', sender: myName, text })
     } else {
       // Demo mode guess checking
       const word = currentWord

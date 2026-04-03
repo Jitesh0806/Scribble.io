@@ -1,0 +1,4 @@
+Compiling Scribble.io Patterns Project...
+
+✓ Compilation successful!
+Run with:  java -cp out com.scribble.server.ScribbleServer

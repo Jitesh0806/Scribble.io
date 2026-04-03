@@ -2,7 +2,6 @@ package com.scribble.server;
 
 import com.scribble.model.*;
 import com.scribble.patterns.behavioral.*;
-import com.scribble.patterns.creational.*;
 import com.scribble.patterns.structural.*;
 
 import java.io.*;
@@ -193,6 +192,7 @@ class WebSocketSession {
     public void setRoomCode(String rc) { this.roomCode=rc; }
     public Player getPlayer()          { return player; }
     public String getRoomCode()        { return roomCode; }
+    public Socket getSocket()          { return socket; }
 
     public String readMessage() throws IOException {
         int b0=in.read(); if(b0<0)return null;

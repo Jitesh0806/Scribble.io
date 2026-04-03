@@ -43,6 +43,13 @@ public class GameEventBus {
     public void subscribeAll(Consumer<GameEvent> listener) {
         allListeners.add(listener);
     }
+    
+    /** Subscribe to a specific event type. */
+    public void subscribe(GameEventType type, Consumer<GameEvent> listener) {
+        subscribeAll(e -> {
+            if (e.getType() == type) listener.accept(e);
+        });
+    }
 
     /** Publish a domain event – dispatched on a background thread. */
     public void publish(GameEventType type, String roomCode, Map<String, Object> payload) {

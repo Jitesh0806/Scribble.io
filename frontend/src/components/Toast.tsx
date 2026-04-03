@@ -49,7 +49,7 @@ export default function Toast() {
         setToasts(prev => prev.filter(t => t.id !== id))
       }, 3000)
     })
-    return () => { unsub() }
+    return () => { void unsub(); }
   }, [])
 
   return (
