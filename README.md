@@ -1,4 +1,4 @@
-# 🎨 Scribble.io — Software Patterns Project
+# 🎨 Scribble.io 
 
 > A multiplayer drawing & guessing game refactored as a full-stack application demonstrating **Design Patterns**, **Architecture Patterns**, and **Refactoring Techniques**.
 
