@@ -12,7 +12,7 @@ const AVATAR_COLORS = [
 export default function LoginView() {
   const [name,        setName]        = useState('')
   const [avatarColor, setAvatarColor] = useState('#8b5cf6')
-  const [serverUrl,   setServerUrl]   = useState('ws://localhost:8080')
+  const [serverUrl,   setServerUrl]   = useState('ws://localhost:8081')
   const [connecting,  setConnecting]  = useState(false)
   const [status,      setStatus]      = useState('')
 
