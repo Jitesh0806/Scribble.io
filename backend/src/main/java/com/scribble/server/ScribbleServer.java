@@ -13,7 +13,7 @@ import java.util.concurrent.*;
 import java.util.Base64;
 
 public class ScribbleServer {
-    private static final int PORT = 8080;
+    private static final int PORT = 8081;
     private static final GameEventBus eventBus   = GameEventBus.getInstance();
     private static final GameFacade   gameFacade = new GameFacade();
     static final Map<String, WebSocketSession> sessions = new ConcurrentHashMap<>();
