@@ -46,7 +46,6 @@
 .patternTab {
   position: fixed; right: 0; top: 50%; transform: translateY(-50%);
   background: var(--accent); color: white; writing-mode: vertical-rl;
-  text-orientation: mixed; padding: 16px 8px; font-size: .72rem; font-weight: 900;
   letter-spacing: 2px; cursor: pointer; border-radius: 8px 0 0 8px;
   transform: translateY(-50%) rotate(180deg); user-select: none; z-index: 50;
   transition: background .2s;

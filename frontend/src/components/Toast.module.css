@@ -25,20 +25,20 @@
 .success {
   background: rgba(34,197,94,.2);
   border-color: rgba(34,197,94,.4);
-  color: #86efac;
+  color: #ffffff;
 }
 .error {
   background: rgba(239,68,68,.2);
   border-color: rgba(239,68,68,.4);
-  color: #fca5a5;
+  color: #ffffff;
 }
 .info {
   background: rgba(124,58,237,.25);
   border-color: var(--border);
-  color: var(--accent3);
+  color: var(--text);
 }
 .warning {
   background: rgba(234,179,8,.18);
   border-color: rgba(234,179,8,.35);
-  color: #fde047;
+  color: #ffffff;
 }

@@ -3,7 +3,7 @@
 // ══════════════════════════════════════════════
 import React from 'react'
 
-export default function TimerRing({ timeLeft, totalTime }: { timeLeft: number; totalTime: number }) {
+export default function TimerRing({ timeLeft, totalTime }: { readonly timeLeft: number; readonly totalTime: number }) {
   const pct    = totalTime > 0 ? timeLeft / totalTime : 0
   const circ   = 2 * Math.PI * 22
   const offset = circ * (1 - pct)

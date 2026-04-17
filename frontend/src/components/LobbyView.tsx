@@ -1,11 +1,11 @@
-import { useEffect, useState, useRef } from 'react'
+import { useEffect, useState } from 'react'
 import { useGameStore } from '../store/gameStore'
 import { wsService }    from '../services/WebSocketService'
 import PatternsModal    from './PatternsModal'
 import styles from './LobbyView.module.css'
 
 export default function LobbyView() {
-  const { myName, myColor, myId, setRoom, setPhase, setPlayers, setRound, setTimer, addMessage, clearChat } = useGameStore()
+  const { myName, myColor, myId, setRoom, setPhase, setPlayers, setRound, setTimer, clearChat } = useGameStore()
   const [showPatterns,  setShowPatterns]  = useState(false)
   const [roomCodeInput, setRoomCodeInput] = useState('')
   const [joiningByCode, setJoiningByCode] = useState(false)
@@ -81,7 +81,10 @@ export default function LobbyView() {
 
         <div className={styles.grid}>
           <div className={`${styles.lobbyCard} ${busy ? styles.disabled : ''}`}
-               onClick={() => createRoom('private')}>
+               onClick={() => createRoom('private')}
+               role="button"
+               tabIndex={0}
+               onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && createRoom('private')}>
             <div className={styles.cardIcon}>🔒</div>
             <div className={styles.cardTitle}>Private Room</div>
             <div className={styles.cardDesc}>Invite friends with a code</div>
@@ -89,7 +92,10 @@ export default function LobbyView() {
           </div>
 
           <div className={`${styles.lobbyCard} ${busy ? styles.disabled : ''}`}
-               onClick={() => createRoom('public')}>
+               onClick={() => createRoom('public')}
+               role="button"
+               tabIndex={0}
+               onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && createRoom('public')}>
             <div className={styles.cardIcon}>🌐</div>
             <div className={styles.cardTitle}>Public Room</div>
             <div className={styles.cardDesc}>Open for anyone to join</div>
@@ -97,7 +103,10 @@ export default function LobbyView() {
           </div>
 
           <div className={`${styles.lobbyCard} ${busy ? styles.disabled : ''}`}
-               onClick={() => setJoiningByCode(true)}>
+               onClick={() => setJoiningByCode(true)}
+               role="button"
+               tabIndex={0}
+               onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && setJoiningByCode(true)}>
             <div className={styles.cardIcon}>🎟️</div>
             <div className={styles.cardTitle}>Join by Code</div>
             <div className={styles.cardDesc}>Enter a 4-digit room code</div>
@@ -105,7 +114,10 @@ export default function LobbyView() {
           </div>
 
           <div className={styles.lobbyCard}
-               onClick={() => alert('No public rooms yet — create one!')}>
+               onClick={() => alert('No public rooms yet — create one!')}
+               role="button"
+               tabIndex={0}
+               onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && alert('No public rooms yet — create one!')}>
             <div className={styles.cardIcon}>📋</div>
             <div className={styles.cardTitle}>Browse Rooms</div>
             <div className={styles.cardDesc}>Find open public games</div>

@@ -147,27 +147,33 @@ const REFACTORING = [
   ['calculatePoints() hard-coded in GameRoom',   'Extract Method → Extract Class → Strategy','ScoringStrategy interface with 3 implementations'],
 ]
 
-interface Props { onClose: () => void }
+interface Props { readonly onClose: () => void }
+
+const Section = ({ title, type, patterns }: { title: string; type: string; patterns: PatternEntry[] }) => (
+  <div className={styles.section}>
+    <div className={`${styles.sectionTitle} ${styles[type]}`}>{title}</div>
+    {patterns.map(p => (
+      <div key={p.name} className={styles.card}>
+        <div className={styles.cardHeader}>
+          <span className={styles.cardName}>{p.name}</span>
+          <span className={styles.cardLocation}>{p.location}</span>
+        </div>
+        <div className={styles.cardJustification}>{p.justification}</div>
+      </div>
+    ))}
+  </div>
+)
 
 export default function PatternsModal({ onClose }: Props) {
 
-  const Section = ({ title, type, patterns }: { title: string; type: string; patterns: PatternEntry[] }) => (
-    <div className={styles.section}>
-      <div className={`${styles.sectionTitle} ${styles[type]}`}>{title}</div>
-      {patterns.map(p => (
-        <div key={p.name} className={styles.card}>
-          <div className={styles.cardHeader}>
-            <span className={styles.cardName}>{p.name}</span>
-            <span className={styles.cardLocation}>{p.location}</span>
-          </div>
-          <div className={styles.cardJustification}>{p.justification}</div>
-        </div>
-      ))}
-    </div>
-  )
-
   return (
-    <div className={styles.backdrop} onClick={e => { if (e.target === e.currentTarget) onClose() }}>
+    <div
+      className={styles.backdrop}
+      onClick={e => { if (e.target === e.currentTarget) onClose() }}
+      role="button"
+      tabIndex={0}
+      onKeyDown={e => { if (e.target === e.currentTarget && (e.key === 'Escape' || e.key === 'Enter')) onClose() }}
+    >
       <div className={styles.modal}>
         <button className={styles.close} onClick={onClose}>✕</button>
         <h2 className={styles.title}>🧩 Design Patterns Reference</h2>

@@ -4,7 +4,7 @@ import { wsService } from '../services/WebSocketService'
 import styles from './ChatPanel.module.css'
 
 export default function ChatPanel() {
-  const { messages, addMessage, myName, setPlayers, players, myId, phase, currentWord } = useGameStore()
+  const { messages, addMessage, myName, setPlayers, players, myId, currentWord } = useGameStore()
   const amDrawing = players.find(p => p.id === myId)?.isDrawing || false
   const [input, setInput] = useState('')
   const boxRef = useRef<HTMLDivElement>(null)
@@ -23,7 +23,7 @@ export default function ChatPanel() {
     } else {
       // Demo mode guess checking
       const word = currentWord
-      if (!amDrawing && word && text.toLowerCase() === word.toLowerCase()) {
+      if (!amDrawing && text.toLowerCase() === word?.toLowerCase()) {
         addMessage({ type: 'correct', text: `✓ You guessed it! (+100 pts)` })
         setPlayers(players.map(p =>
           p.id === myId ? { ...p, score: p.score + 100, hasGuessed: true } : p
@@ -41,17 +41,19 @@ export default function ChatPanel() {
         {messages.length === 0 && (
           <div className={styles.system}>Game chat will appear here…</div>
         )}
-        {messages.map(m => (
-          <div key={m.id} className={
-            m.type === 'correct' ? `${styles.msg} ${styles.correct}` :
-            m.type === 'system'  ? `${styles.msg} ${styles.system}`  :
-            m.type === 'hint'    ? `${styles.msg} ${styles.hint}`    :
-            styles.msg
-          }>
+        {messages.map(m => {
+          const getMessageClass = (type: string) => {
+            if (type === 'correct') return `${styles.msg} ${styles.correct}`
+            if (type === 'system') return `${styles.msg} ${styles.system}`
+            if (type === 'hint') return `${styles.msg} ${styles.hint}`
+            return styles.msg
+          }
+          return (
+          <div key={m.id} className={getMessageClass(m.type)}>
             {m.sender && <span className={styles.sender}>{m.sender}: </span>}
             {m.text}
           </div>
-        ))}
+        )})}
       </div>
       <div className={styles.inputRow}>
         <input

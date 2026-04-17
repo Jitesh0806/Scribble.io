@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useCallback } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useGameStore, PlayerState } from '../store/gameStore'
 import { wsService }    from '../services/WebSocketService'
 import TimerRing        from './TimerRing'
@@ -60,7 +60,7 @@ export default function GameView() {
     const subs = [
       wsService.subscribe('PLAYER_JOINED', (e) => {
         const currentPlayers = useGameStore.getState().players
-        if (currentPlayers.find(p => p.id === e.payload.playerId)) return
+        if (currentPlayers.some(p => p.id === e.payload.playerId)) return
         const newPlayer: PlayerState = {
           id: e.payload.playerId as string,
           name: e.payload.playerName as string,
@@ -223,7 +223,10 @@ export default function GameView() {
           <div className="badge badge-structural" style={{ fontSize:'.7rem', padding:'4px 8px' }}>Room: {roomCode}</div>
         </div>
         <div className={styles.wordDisplay}>
-          {phase === 'DRAWING' ? (amDrawing ? currentWord.toUpperCase() : store.wordMask) : 'SCRIBBLE'}
+          {(() => {
+            if (phase !== 'DRAWING') return 'SCRIBBLE';
+            return amDrawing ? currentWord.toUpperCase() : store.wordMask;
+          })()}
         </div>
         <div className={styles.headerRight}>
           <TimerRing timeLeft={timeLeft} totalTime={totalTime} />
@@ -242,7 +245,7 @@ export default function GameView() {
         <div className={styles.canvasArea}>
           <canvas
             ref={canvasRef}
-            className={`${styles.canvas} ${!amDrawing ? styles.canvasDisabled : ''}`}
+            className={`${styles.canvas} ${amDrawing ? '' : styles.canvasDisabled}`}
             onMouseDown={handleMouseDown}
             onMouseMove={handleMouseMove}
             onMouseUp={stopDrawing}
@@ -308,7 +311,13 @@ export default function GameView() {
         <ChatPanel />
       </div>
 
-      <div className={styles.patternTab} onClick={() => setShowPatterns(true)}>
+      <div
+        className={styles.patternTab}
+        onClick={() => setShowPatterns(true)}
+        role="button"
+        tabIndex={0}
+        onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && setShowPatterns(true)}
+      >
         DESIGN PATTERNS
       </div>
 

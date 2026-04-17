@@ -73,6 +73,7 @@ export default function LoginView() {
       }, 4000)
 
     } catch (err) {
+      console.error('Connection failed:', err)
       // Server not reachable — demo mode
       setStatus('⚡ Server not found — starting demo mode')
       setTimeout(() => { enterDemoMode(trimmedName, avatarColor) }, 800)
@@ -88,8 +89,9 @@ export default function LoginView() {
 
       <div className={`card ${styles.card}`}>
         <div className={styles.formGroup}>
-          <label className={styles.label}>Your Name</label>
+          <label className={styles.label} htmlFor="name-input">Your Name</label>
           <input
+            id="name-input"
             className="form-input"
             placeholder="Enter your nickname…"
             value={name}
@@ -102,7 +104,7 @@ export default function LoginView() {
         </div>
 
         <div className={styles.formGroup}>
-          <label className={styles.label}>Avatar Color</label>
+          <div className={styles.label}>Avatar Color</div>
           <div className={styles.colorRow}>
             {AVATAR_COLORS.map(c => (
               <button
@@ -117,11 +119,12 @@ export default function LoginView() {
         </div>
 
         <div className={styles.formGroup}>
-          <label className={styles.label}>
+          <label className={styles.label} htmlFor="serverUrl-input">
             Server URL
-            <span className={styles.labelHint}> — leave as-is for local server</span>
+            <span className={styles.labelHint}>{' — leave as-is for local server'}</span>
           </label>
           <input
+            id="serverUrl-input"
             className="form-input"
             value={serverUrl}
             onChange={e => setServerUrl(e.target.value)}

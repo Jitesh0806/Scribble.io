@@ -21,7 +21,7 @@ type Listener = (event: GameEvent) => void;
 class WebSocketService {
   private static instance: WebSocketService;
   private ws: WebSocket | null = null;
-  private listeners = new Map<string, Set<Listener>>();
+  private readonly listeners = new Map<string, Set<Listener>>();
   private intentionalClose = false;
 
   static getInstance(): WebSocketService {

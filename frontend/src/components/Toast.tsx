@@ -42,14 +42,15 @@ export default function Toast() {
   const [toasts, setToasts] = useState<ToastMessage[]>([])
 
   useEffect(() => {
-    const unsub = toastEmitter.subscribe((text, type) => {
+    const handleToast = (text: string, type: ToastType) => {
       const id = crypto.randomUUID()
       setToasts(prev => [...prev.slice(-4), { id, text, type }])
       setTimeout(() => {
         setToasts(prev => prev.filter(t => t.id !== id))
       }, 3000)
-    })
-    return () => { void unsub(); }
+    }
+    const unsub = toastEmitter.subscribe(handleToast)
+    return () => { unsub(); }
   }, [])
 
   return (

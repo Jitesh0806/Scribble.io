@@ -26,7 +26,7 @@ export function useDrawingCanvas(options: DrawingOptions) {
   const lastPos   = useRef({ x: 0, y: 0 });
   const current   = useRef<DrawStroke | null>(null);
 
-  const { brushColor, brushSize, erasing, pushStroke, drawHistory } = useGameStore();
+  const { brushColor, brushSize, erasing, pushStroke } = useGameStore();
 
   // ── Get canvas-relative position ────────────────────────────
   const getPos = useCallback((e: MouseEvent | Touch) => {
